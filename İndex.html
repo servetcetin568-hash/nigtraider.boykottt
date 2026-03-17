@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Boykot Farkındalık Platformu</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#0d0d0d;
+color:white;
+}
+
+/* kayan şerit */
+
+.ticker{
+background:#8b0000;
+overflow:hidden;
+white-space:nowrap;
+padding:10px;
+}
+
+.ticker span{
+display:inline-block;
+padding-left:100%;
+animation:ticker 18s linear infinite;
+font-weight:bold;
+}
+
+@keyframes ticker{
+0%{transform:translateX(0)}
+100%{transform:translateX(-100%)}
+}
+
+/* header */
+
+header{
+background:#000;
+padding:20px;
+display:flex;
+align-items:center;
+}
+
+.menuBtn{
+font-size:26px;
+cursor:pointer;
+margin-right:20px;
+}
+
+header h1{
+color:#ff4444;
+font-size:22px;
+}
+
+/* sidebar */
+
+.sidebar{
+position:fixed;
+left:-250px;
+top:0;
+width:250px;
+height:100%;
+background:#000;
+padding-top:60px;
+transition:0.3s;
+z-index:10;
+}
+
+.sidebar a{
+display:block;
+padding:15px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid #222;
+}
+
+.sidebar a:hover{
+background:#111;
+}
+
+/* container */
+
+.container{
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+
+/* kart */
+
+.card{
+background:#1a1a1a;
+padding:20px;
+margin-bottom:20px;
+border-left:4px solid red;
+}
+
+/* arama */
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+background:#1a1a1a;
+border:none;
+color:white;
+border-radius:5px;
+}
+
+/* tablo */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#1a1a1a;
+}
+
+th,td{
+padding:10px;
+border:1px solid #333;
+}
+
+th{
+background:#111;
+}
+
+/* footer */
+
+.footer{
+text-align:center;
+padding:30px;
+background:#000;
+margin-top:40px;
+}
+
+.highlight{
+color:#ff4444;
+font-weight:bold;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- kayan boykot yazısı -->
+
+<div class="ticker">
+<span>
+Boykot edilen markalar: Coca Cola • Pepsi • Starbucks • McDonald's • Burger King • Nestle • Nike • Apple • Microsoft • Google • Amazon • Intel • HP
+</span>
+</div>
+
+<header>
+
+<div class="menuBtn" onclick="toggleMenu()">☰</div>
+
+<h1>Filistin Farkındalık Platformu</h1>
+
+</header>
+
+<!-- yan menü -->
+
+<div class="sidebar" id="menu">
+
+<a href="#" onclick="showPage('home')">Ana Sayfa</a>
+<a href="#" onclick="showPage('boykot')">Boykot Listesi</a>
+<a href="#" onclick="showPage('about')">Hakkında</a>
+
+</div>
+
+<div class="container">
+
+<!-- ANA SAYFA -->
+
+<div id="home">
+
+<div class="card">
+
+<h2>Farkındalık</h2>
+
+<p>
+Bu platform bazı markalar hakkında kamuoyunda tartışılan boykot çağrılarına dair
+farkındalık oluşturmak amacıyla hazırlanmıştır.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Bilgilendirme</h2>
+
+<p>
+Markaların politikaları ve ilişkileri zamanla değişebilir.
+Alışveriş tercihlerinizi yapmadan önce farklı kaynaklardan araştırma yapmanız önerilir.
+</p>
+
+</div>
+
+</div>
+
+<!-- BOYKOT SAYFASI -->
+
+<div id="boykot" style="display:none">
+
+<input type="text" id="search" placeholder="Marka ara..." onkeyup="searchTable()">
+
+<table id="boykotTable">
+
+<thead>
+
+<tr>
+<th>Sektör</th>
+<th>Marka</th>
+<th>Menşei</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>İçecek</td>
+<td>Coca Cola</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>İçecek</td>
+<td>Pepsi</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>İçecek</td>
+<td>Starbucks</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Gıda</td>
+<td>McDonald's</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Gıda</td>
+<td>Burger King</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Teknoloji</td>
+<td>Apple</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Teknoloji</td>
+<td>Microsoft</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Teknoloji</td>
+<td>Google</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Teknoloji</td>
+<td>Amazon</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Teknoloji</td>
+<td>Intel</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Giyim</td>
+<td>Nike</td>
+<td>ABD</td>
+</tr>
+
+<tr>
+<td>Kozmetik</td>
+<td>Dove</td>
+<td>Unilever</td>
+</tr>
+
+<tr>
+<td>Kozmetik</td>
+<td>Pantene</td>
+<td>ABD</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- HAKKINDA -->
+
+<div id="about" style="display:none">
+
+<div class="card">
+
+<h2>Hakkında</h2>
+
+<p>
+Bu site farkındalık amacıyla hazırlanmıştır.
+Liste çeşitli haber kaynakları ve kampanyalardan derlenmiştir.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- footer -->
+
+<div class="footer">
+
+<p class="highlight">
+Zulüm karşısında susan dilsiz şeytandır.
+</p>
+
+<p>
+Bu platform farkındalık amacıyla hazırlanmıştır.
+</p>
+
+</div>
+
+<script>
+
+function toggleMenu(){
+
+let menu=document.getElementById("menu")
+
+if(menu.style.left=="0px"){
+menu.style.left="-250px"
+}else{
+menu.style.left="0px"
+}
+
+}
+
+function showPage(page){
+
+document.getElementById("home").style.display="none"
+document.getElementById("boykot").style.display="none"
+document.getElementById("about").style.display="none"
+
+document.getElementById(page).style.display="block"
+
+}
+
+function searchTable(){
+
+let input=document.getElementById("search").value.toLowerCase()
+
+let rows=document.querySelectorAll("#boykotTable tbody tr")
+
+rows.forEach(row=>{
+
+let text=row.innerText.toLowerCase()
+
+row.style.display=text.includes(input)?"":"none"
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
